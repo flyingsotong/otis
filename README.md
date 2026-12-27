@@ -4,6 +4,12 @@ A native SwiftUI macOS desktop client for self-hosted [OpenTodo](https://github.
 
 Built with pure SwiftUI (zero Electron, zero external dependencies), designed with a calm macOS aesthetic: a seamless neutral frame, a single inset floating curved sheet, borderless task lists, and a slide-over inspector.
 
+![Otis for macOS — Light Mode](docs/screenshot-light.png)
+
+*Dark mode with the slide-over task inspector:*
+
+![Otis for macOS — Dark Mode with Inspector](docs/screenshot-dark.png)
+
 ## Features
 
 - **Connect to any self-hosted OpenTodo (`v1.x`) server** via REST API (`/api/v1/`)
