@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "OpenTodo",
+    name: "Otis",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "OpenTodo", targets: ["OpenTodo"])
+        .executable(name: "Otis", targets: ["Otis"])
     ],
     targets: [
         .executableTarget(
-            name: "OpenTodo",
-            path: "Sources/OpenTodo",
+            name: "Otis",
+            path: "Sources/Otis",
             linkerSettings: [
                 .linkedFramework("Security"),
                 .linkedFramework("AppKit")

@@ -2,7 +2,8 @@ import Foundation
 import Security
 
 enum KeychainService {
-    private static let service = "fractals.opentodo"
+    private static let service = "fractals.otis"
+    private static let legacyService = "fractals.opentodo"
     private static let tokenAccount = "api-token"
     private static let serverURLKey = "opentodo.serverURL"
     static let defaultServerURL = ""
@@ -42,9 +43,14 @@ enum KeychainService {
     }
 
     static func loadToken() -> String? {
+        if let token = readToken(service: service) { return token }
+        return readToken(service: legacyService)
+    }
+
+    private static func readToken(service svc: String) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
+            kSecAttrService as String: svc,
             kSecAttrAccount as String: tokenAccount,
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne
@@ -56,11 +62,13 @@ enum KeychainService {
     }
 
     static func deleteToken() {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: tokenAccount
-        ]
-        SecItemDelete(query as CFDictionary)
+        for svc in [service, legacyService] {
+            let query: [String: Any] = [
+                kSecClass as String: kSecClassGenericPassword,
+                kSecAttrService as String: svc,
+                kSecAttrAccount as String: tokenAccount
+            ]
+            SecItemDelete(query as CFDictionary)
+        }
     }
 }

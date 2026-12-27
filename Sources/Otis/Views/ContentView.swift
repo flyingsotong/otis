@@ -84,7 +84,7 @@ struct ContentView: View {
                                     .foregroundStyle(palette.ink2)
                             }
                             .frame(width: 18)
-                            Text("OpenTodo")
+                            Text("Otis")
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(palette.ink)
                             Spacer()
@@ -754,7 +754,7 @@ struct ContentView: View {
                 .font(.system(size: 34, weight: .ultraLight))
                 .foregroundStyle(palette.ink3)
 
-            Text("Connect to OpenTodo")
+            Text("Connect Otis to OpenTodo")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(palette.ink)
 

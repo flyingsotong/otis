@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 @main
-struct OpenTodoApp: App {
+struct OtisApp: App {
     @State private var store = TodoStore()
 
     var body: some Scene {
