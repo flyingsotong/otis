@@ -217,8 +217,21 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.top, 4)
-                .padding(.bottom, 16)
+                .padding(.bottom, 12)
             }
+
+            // Whisper-quiet Fractals Collective footer
+            VStack(alignment: .leading, spacing: 5) {
+                FractalsLogoView(height: 10)
+                    .foregroundStyle(palette.ink3.opacity(0.75))
+                Text("© 2026 Fractals Collective.\nMade deliberately small in Singapore.")
+                    .font(.system(size: 10))
+                    .lineSpacing(1.5)
+                    .foregroundStyle(palette.ink3.opacity(0.75))
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 12)
+            .padding(.top, 6)
         }
     }
 

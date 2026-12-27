@@ -108,9 +108,23 @@ struct ConnectionSheetView: View {
                     || tokenInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 )
             }
+
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 1)
+                .padding(.top, 2)
+
+            HStack(spacing: 8) {
+                FractalsLogoView(height: 10.5)
+                    .foregroundStyle(palette.ink3.opacity(0.8))
+                Spacer()
+                Text("© 2026 Fractals Collective. Made deliberately small in Singapore.")
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(palette.ink3)
+            }
         }
         .padding(22)
-        .frame(width: 440)
+        .frame(width: 460)
     }
 
     private func connectTapped() {

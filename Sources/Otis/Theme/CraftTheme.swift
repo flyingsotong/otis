@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct CraftPalette {
     let isDark: Bool
@@ -87,5 +88,27 @@ struct CraftCheckbox: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovering = $0 }
+    }
+}
+
+struct FractalsLogoView: View {
+    var height: CGFloat = 11
+
+    private static let cachedImage: NSImage? = {
+        guard let url = Bundle.main.url(forResource: "fractals-logo", withExtension: "png"),
+              let img = NSImage(contentsOf: url) else { return nil }
+        img.isTemplate = true
+        return img
+    }()
+
+    var body: some View {
+        if let img = Self.cachedImage {
+            Image(nsImage: img)
+                .renderingMode(.template)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(contentMode: .fit)
+                .frame(height: height)
+        }
     }
 }

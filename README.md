@@ -43,3 +43,10 @@ You can revisit connection settings or trigger a manual sync anytime by clicking
 ## License
 
 MIT — see [LICENSE](LICENSE). Otis is an independent native macOS client that talks to OpenTodo over its public HTTP API; it is not affiliated with the upstream OpenTodo project.
+
+---
+
+<p align="left">
+  <img src="Resources/fractals-logo.png" alt="Fractals Collective" height="16" /><br />
+  <sub>© 2026 Fractals Collective. Made deliberately small in Singapore.</sub>
+</p>

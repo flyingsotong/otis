@@ -23,6 +23,10 @@ if [ -f "Resources/AppIcon.icns" ]; then
     cp "Resources/AppIcon.icns" "$RESOURCES/AppIcon.icns"
 fi
 
+if [ -f "Resources/fractals-logo.png" ]; then
+    cp "Resources/fractals-logo.png" "$RESOURCES/fractals-logo.png"
+fi
+
 # Ad-hoc sign so macOS Keychain and Gatekeeper behave cleanly locally
 codesign --force --deep --sign - "$APP" 2>/dev/null || true
 
