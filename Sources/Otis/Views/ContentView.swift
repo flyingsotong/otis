@@ -228,6 +228,15 @@ struct ContentView: View {
                     .font(.system(size: 10))
                     .lineSpacing(1.5)
                     .foregroundStyle(palette.ink3.opacity(0.75))
+                Button {
+                    FractalsFeedback.openMail()
+                } label: {
+                    Text("Send feedback · \(FractalsFeedback.email)")
+                        .font(.system(size: 10))
+                        .foregroundStyle(palette.ink3)
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 1)
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 12)
@@ -504,6 +513,10 @@ struct ContentView: View {
                 }
                 Button("Server Connection…") {
                     store.showConnectionSheet = true
+                }
+                Divider()
+                Button("Send Feedback…") {
+                    FractalsFeedback.openMail()
                 }
             } label: {
                 Image(systemName: "ellipsis")

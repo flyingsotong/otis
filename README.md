@@ -40,6 +40,10 @@ To install permanently, drag `Otis.app` into `/Applications`.
 
 You can revisit connection settings or trigger a manual sync anytime by clicking the server status indicator in the top-right corner (or pressing `⌘,`).
 
+## Feedback
+
+Bug reports, ideas, or questions? Email [alan@fractals.sg](mailto:alan@fractals.sg) or open a GitHub issue.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Otis is an independent native macOS client that talks to OpenTodo over its public HTTP API; it is not affiliated with the upstream OpenTodo project.

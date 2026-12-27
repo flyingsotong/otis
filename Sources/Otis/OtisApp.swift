@@ -45,6 +45,12 @@ struct OtisApp: App {
                 }
                 .keyboardShortcut(",", modifiers: .command)
             }
+
+            CommandGroup(replacing: .help) {
+                Button("Send Feedback (alan@fractals.sg)…") {
+                    FractalsFeedback.openMail()
+                }
+            }
         }
     }
 }

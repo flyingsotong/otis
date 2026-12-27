@@ -118,9 +118,19 @@ struct ConnectionSheetView: View {
                 FractalsLogoView(height: 10.5)
                     .foregroundStyle(palette.ink3.opacity(0.8))
                 Spacer()
-                Text("© 2026 Fractals Collective. Made deliberately small in Singapore.")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(palette.ink3)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("© 2026 Fractals Collective. Made deliberately small in Singapore.")
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(palette.ink3)
+                    Button {
+                        FractalsFeedback.openMail()
+                    } label: {
+                        Text("Feedback: \(FractalsFeedback.email)")
+                            .font(.system(size: 10.5))
+                            .foregroundStyle(palette.todayBlue)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
         .padding(22)

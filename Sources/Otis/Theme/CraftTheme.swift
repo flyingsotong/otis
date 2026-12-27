@@ -112,3 +112,16 @@ struct FractalsLogoView: View {
         }
     }
 }
+
+enum FractalsFeedback {
+    static let email = "alan@fractals.sg"
+
+    static func openMail() {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let subject = "Otis v\(version) Feedback"
+            .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "Otis%20Feedback"
+        if let url = URL(string: "mailto:\(email)?subject=\(subject)") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+}
