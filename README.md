@@ -1,8 +1,12 @@
+![Otis — A calm, native macOS client for self-hosted OpenTodo](docs/cover.png)
+
 # Otis
 
 A native SwiftUI macOS desktop client for self-hosted [OpenTodo](https://github.com/OpenTodoApp/OpenTodo) servers.
 
 Built with pure SwiftUI (zero Electron, zero external dependencies), designed with a calm macOS aesthetic: a seamless neutral frame, a single inset floating curved sheet, borderless task lists, and a slide-over inspector.
+
+### Screenshots
 
 ![Otis for macOS — Light Mode](docs/screenshot-light.png)
 
