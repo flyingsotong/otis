@@ -8,6 +8,7 @@ struct OtisIOSApp: App {
     var body: some Scene {
         WindowGroup {
             IOSContentView(store: store)
+                .preferredColorScheme(store.appearanceMode.colorScheme)
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active {
                         store.handleSceneBecameActive()

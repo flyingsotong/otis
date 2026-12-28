@@ -506,6 +506,19 @@ struct ContentView: View {
 
             // Options menu capsule
             Menu {
+                Menu("Appearance") {
+                    ForEach(OtisAppearanceMode.allCases) { mode in
+                        Button {
+                            store.appearanceMode = mode
+                        } label: {
+                            if store.appearanceMode == mode {
+                                Label(mode.rawValue, systemImage: "checkmark")
+                            } else {
+                                Text(mode.rawValue)
+                            }
+                        }
+                    }
+                }
                 Toggle("Show Completed", isOn: $store.showCompleted)
                 Divider()
                 Button("Sync Now") {

@@ -68,6 +68,7 @@ struct IOSContentView: View {
         )
         .sheet(isPresented: $showQuickAdd) {
             IOSQuickAddSheet(store: store, initialProjectId: quickAddProjectId, palette: palette)
+                .preferredColorScheme(store.appearanceMode.colorScheme)
                 .presentationDetents([.height(235), .medium])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(26)
@@ -80,6 +81,7 @@ struct IOSContentView: View {
         ) {
             if let task = store.selectedTask {
                 IOSTaskDetailSheet(task: task, store: store, palette: palette)
+                    .preferredColorScheme(store.appearanceMode.colorScheme)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
                     .presentationCornerRadius(26)
@@ -87,6 +89,7 @@ struct IOSContentView: View {
         }
         .sheet(isPresented: $store.showConnectionSheet) {
             IOSConnectionSheet(store: store, palette: palette)
+                .preferredColorScheme(store.appearanceMode.colorScheme)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(26)
@@ -444,6 +447,19 @@ struct IOSContentView: View {
             .buttonStyle(.plain)
 
             Menu {
+                Menu("Appearance") {
+                    ForEach(OtisAppearanceMode.allCases) { mode in
+                        Button {
+                            store.appearanceMode = mode
+                        } label: {
+                            if store.appearanceMode == mode {
+                                Label(mode.rawValue, systemImage: "checkmark")
+                            } else {
+                                Text(mode.rawValue)
+                            }
+                        }
+                    }
+                }
                 Toggle("Show Completed", isOn: $store.showCompleted)
                 Divider()
                 Button("Sync Now") { Task { await store.syncNow() } }

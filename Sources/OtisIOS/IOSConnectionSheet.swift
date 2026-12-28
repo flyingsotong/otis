@@ -160,6 +160,31 @@ struct IOSConnectionSheet: View {
                         }
                     }
 
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Appearance")
+                            .font(.system(size: 12.5, weight: .medium))
+                            .foregroundStyle(palette.ink2)
+
+                        HStack(spacing: 4) {
+                            ForEach(OtisAppearanceMode.allCases) { mode in
+                                let active = store.appearanceMode == mode
+                                Button {
+                                    store.appearanceMode = mode
+                                } label: {
+                                    Text(mode.rawValue)
+                                        .font(.system(size: 13, weight: active ? .semibold : .regular))
+                                        .foregroundStyle(active ? palette.ink : palette.ink2)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 7)
+                                        .background(Capsule().fill(active ? palette.pillActive : Color.clear))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(3)
+                        .background(Capsule().fill(palette.pillBg))
+                    }
+
                     Rectangle()
                         .fill(palette.hairline)
                         .frame(height: 1)

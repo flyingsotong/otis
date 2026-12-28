@@ -5,6 +5,22 @@ import AppKit
 import UIKit
 #endif
 
+enum OtisAppearanceMode: String, CaseIterable, Identifiable, Sendable {
+    case system = "System"
+    case light = "Light"
+    case dark = "Dark"
+
+    var id: String { rawValue }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
 struct CraftPalette: Sendable {
     let isDark: Bool
 

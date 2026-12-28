@@ -8,6 +8,7 @@ struct OtisApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(store: store)
+                .preferredColorScheme(store.appearanceMode.colorScheme)
                 .frame(minWidth: 860, minHeight: 560)
                 .background(WindowAccessor())
         }

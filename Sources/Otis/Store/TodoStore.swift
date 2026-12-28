@@ -34,6 +34,13 @@ final class TodoStore {
 
     // Connection & Offline Outbox State
     var serverURL: String = KeychainService.serverURL
+    var appearanceMode: OtisAppearanceMode = OtisAppearanceMode(
+        rawValue: KeychainService.sharedDefaults.string(forKey: "otis.appearanceMode") ?? ""
+    ) ?? .system {
+        didSet {
+            KeychainService.sharedDefaults.set(appearanceMode.rawValue, forKey: "otis.appearanceMode")
+        }
+    }
     var syncStatus: SyncStatus = .disconnected
     var showConnectionSheet: Bool = false
     var showNewProjectSheet: Bool = false
