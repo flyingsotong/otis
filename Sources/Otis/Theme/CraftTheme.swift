@@ -1,17 +1,33 @@
 import SwiftUI
+#if os(macOS)
 import AppKit
+#elseif os(iOS)
+import UIKit
+#endif
 
-struct CraftPalette {
+struct CraftPalette: Sendable {
     let isDark: Bool
 
-    var frame: Color { isDark ? Color(hex: 0x1E1E20) : Color(hex: 0xEFEFF1) }
-    var sheet: Color { isDark ? Color(hex: 0x252528) : Color(hex: 0xFAFAFB) }
-    var sheetPure: Color { isDark ? Color(hex: 0x2A2A2E) : Color(hex: 0xFFFFFF) }
+    var frame: Color {
+        #if os(iOS)
+        isDark ? Color(hex: 0x18181A) : Color(hex: 0xEFEFF1)
+        #else
+        isDark ? Color(hex: 0x1E1E20) : Color(hex: 0xEFEFF1)
+        #endif
+    }
+    var sheet: Color {
+        #if os(iOS)
+        isDark ? Color(hex: 0x232326) : Color(hex: 0xFAFAFB)
+        #else
+        isDark ? Color(hex: 0x252528) : Color(hex: 0xFAFAFB)
+        #endif
+    }
+    var sheetPure: Color { isDark ? Color(hex: 0x2B2B2F) : Color(hex: 0xFFFFFF) }
     var tabPill: Color { isDark ? Color(hex: 0x2E2E32) : Color(hex: 0xFFFFFF) }
     var navActive: Color { isDark ? Color.white.opacity(0.085) : Color.black.opacity(0.055) }
     var navHover: Color { isDark ? Color.white.opacity(0.045) : Color.black.opacity(0.032) }
-    var pillBg: Color { isDark ? Color.white.opacity(0.065) : Color.black.opacity(0.042) }
-    var pillActive: Color { isDark ? Color.white.opacity(0.12) : Color.black.opacity(0.068) }
+    var pillBg: Color { isDark ? Color.white.opacity(0.07) : Color.black.opacity(0.042) }
+    var pillActive: Color { isDark ? Color.white.opacity(0.13) : Color.black.opacity(0.072) }
     var hairline: Color { isDark ? Color.white.opacity(0.075) : Color.black.opacity(0.055) }
     var checkBorder: Color { isDark ? Color(hex: 0x636366) : Color(hex: 0xB4B4B9) }
     var ink: Color { isDark ? Color(hex: 0xF5F5F7) : Color(hex: 0x1D1D1F) }
@@ -20,8 +36,8 @@ struct CraftPalette {
     var ink4: Color { isDark ? Color(hex: 0x48484A) : Color(hex: 0xC7C7CC) }
     var todayBlue: Color { isDark ? Color(hex: 0x3898FF) : Color(hex: 0x007AFF) }
     var overdueRed: Color { isDark ? Color(hex: 0xFF6961) : Color(hex: 0xD93829) }
-    var plusBg: Color { isDark ? Color(hex: 0xE5E5EA) : Color(hex: 0x3A3A3C) }
-    var plusInk: Color { isDark ? Color(hex: 0x1C1C1E) : Color(hex: 0xFFFFFF) }
+    var plusBg: Color { isDark ? Color(hex: 0xF5F5F7) : Color(hex: 0x3A3A3C) }
+    var plusInk: Color { isDark ? Color(hex: 0x18181A) : Color(hex: 0xFFFFFF) }
     var green: Color { isDark ? Color(hex: 0x4ADE80) : Color(hex: 0x22A06B) }
 
     var sheetStroke: Color { isDark ? Color.white.opacity(0.08) : Color.black.opacity(0.05) }
@@ -53,6 +69,8 @@ struct CraftCheckbox: View {
     let isChecked: Bool
     let priority: Int
     let palette: CraftPalette
+    var size: CGFloat = 15
+    var cornerRadius: CGFloat = 4.5
     let action: () -> Void
 
     @State private var isHovering = false
@@ -62,46 +80,62 @@ struct CraftCheckbox: View {
         if isHovering { return palette.ink2 }
         switch priority {
         case 1: return palette.overdueRed.opacity(0.85)
-        case 2: return Color.orange.opacity(0.8)
-        case 3: return palette.todayBlue.opacity(0.75)
+        case 2: return Color.orange.opacity(0.85)
+        case 3: return palette.todayBlue.opacity(0.8)
         default: return palette.checkBorder
         }
     }
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            #if os(iOS)
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            #endif
+            action()
+        } label: {
             ZStack {
-                RoundedRectangle(cornerRadius: 4.5, style: .continuous)
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .fill(isChecked ? palette.todayBlue : Color.clear)
-                    .frame(width: 15, height: 15)
+                    .frame(width: size, height: size)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 4.5, style: .continuous)
-                            .strokeBorder(borderColor, lineWidth: 1.3)
+                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                            .strokeBorder(borderColor, lineWidth: size >= 18 ? 1.5 : 1.3)
                     )
                 if isChecked {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 8.5, weight: .bold))
+                        .font(.system(size: size * 0.56, weight: .bold))
                         .foregroundStyle(.white)
                 }
             }
-            .contentShape(Rectangle())
+            .contentShape(Rectangle().inset(by: -6))
         }
         .buttonStyle(.plain)
+        #if os(macOS)
         .onHover { isHovering = $0 }
+        #endif
     }
 }
 
 struct FractalsLogoView: View {
     var height: CGFloat = 11
 
+    #if os(macOS)
     private static let cachedImage: NSImage? = {
         guard let url = Bundle.main.url(forResource: "fractals-logo", withExtension: "png"),
-              let img = NSImage(contentsOf: url) else { return nil }
+              let img = NSImage(contentsOfFile: url.path) else { return nil }
         img.isTemplate = true
         return img
     }()
+    #elseif os(iOS)
+    private static let cachedImage: UIImage? = {
+        guard let url = Bundle.main.url(forResource: "fractals-logo", withExtension: "png"),
+              let img = UIImage(contentsOfFile: url.path) else { return nil }
+        return img.withRenderingMode(.alwaysTemplate)
+    }()
+    #endif
 
     var body: some View {
+        #if os(macOS)
         if let img = Self.cachedImage {
             Image(nsImage: img)
                 .renderingMode(.template)
@@ -110,18 +144,32 @@ struct FractalsLogoView: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(height: height)
         }
+        #elseif os(iOS)
+        if let img = Self.cachedImage {
+            Image(uiImage: img)
+                .renderingMode(.template)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(contentMode: .fit)
+                .frame(height: height)
+        }
+        #endif
     }
 }
 
+@MainActor
 enum FractalsFeedback {
     static let email = "alan@fractals.sg"
 
     static func openMail() {
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1"
         let subject = "Otis v\(version) Feedback"
             .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "Otis%20Feedback"
-        if let url = URL(string: "mailto:\(email)?subject=\(subject)") {
-            NSWorkspace.shared.open(url)
-        }
+        guard let url = URL(string: "mailto:\(email)?subject=\(subject)") else { return }
+        #if os(macOS)
+        NSWorkspace.shared.open(url)
+        #elseif os(iOS) && !OTIS_EXTENSION
+        UIApplication.shared.open(url)
+        #endif
     }
 }

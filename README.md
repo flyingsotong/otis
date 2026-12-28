@@ -2,7 +2,7 @@
 
 # Otis
 
-A native SwiftUI macOS desktop client for self-hosted [OpenTodo](https://github.com/OpenTodoApp/OpenTodo) servers.
+A native SwiftUI macOS & iOS client for self-hosted [OpenTodo](https://github.com/OpenTodoApp/OpenTodo) servers.
 
 Built with pure SwiftUI (zero Electron, zero external dependencies), designed with a calm macOS aesthetic: a seamless neutral frame, a single inset floating curved sheet, borderless task lists, and a slide-over inspector.
 
@@ -22,7 +22,9 @@ Built with pure SwiftUI (zero Electron, zero external dependencies), designed wi
 - **macOS Keychain storage** for your `ot_…` API token
 - **Smart views & grouping:** Inbox, Today, Upcoming, All, Projects, Sections, and `#Labels`
 - **Slide-over task inspector:** edit title, schedule (`Today`, `Tomorrow`, `Next Week`, or calendar date), project, priority (`P1`–`P4`), Markdown notes, and subtasks
-- **Light & Dark mode** following macOS appearance automatically
+- **Offline outbox queue** — edits made offline are queued and replayed automatically on reconnect
+- **iOS Today Widget & Share Extension** — Home Screen / Lock Screen Today widget and one-tap Safari/Share Sheet capture into Inbox
+- **Light & Dark mode** following system appearance automatically
 - **Keyboard shortcuts:** `⌘N` New Task, `⇧⌘N` New Project, `⌘K` Search, `⌘R` Sync Now, `⌘,` Server Settings
 
 ## Requirements
@@ -33,6 +35,7 @@ Built with pure SwiftUI (zero Electron, zero external dependencies), designed wi
 
 ## Build & Run
 
+### macOS
 ```bash
 git clone https://github.com/flyingsotong/otis.git
 cd otis
@@ -41,6 +44,10 @@ open Otis.app
 ```
 
 To install permanently, drag `Otis.app` into `/Applications`.
+
+### iOS (iPhone & iPad)
+1. Open `Otis.xcodeproj` in Xcode 16+ (or regenerate with `xcodegen generate`).
+2. Select the **OtisIOS** scheme, choose your Apple Developer team under **Signing & Capabilities** (on `OtisIOS`, `OtisWidget`, and `OtisShareExtension`), plug in your iPhone, and press **⌘R**.
 
 ## Connecting to Your OpenTodo Server
 

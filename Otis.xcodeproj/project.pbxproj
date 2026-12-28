@@ -1,0 +1,662 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		075F6F9AEDC8C4A03F2F12DC /* CraftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D869981DDEA6971396A2979 /* CraftTheme.swift */; };
+		07D97C34A950EFAAD5BFC684 /* IOSTaskDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D371B4B5F42C176F9E642B93 /* IOSTaskDetailSheet.swift */; };
+		1A9093637C5194D4489AAAC0 /* OtisTodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297414668C462B34D6FA4937 /* OtisTodayWidget.swift */; };
+		1CCA24CAC35F30500CC1E69E /* OpenTodoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC969D83AF454A857DDEF8A /* OpenTodoClient.swift */; };
+		4766FB25D696BCBA505BD6A7 /* OtisShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 13CDD23145B933E506062F42 /* OtisShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		51E13B8F07229F7AAAEF9528 /* OtisIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D2AE3CB6C71B251FF4786D /* OtisIOSApp.swift */; };
+		541CDB992D93DCA23C3CE0AA /* TodoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242C39469283837F833297BA /* TodoStore.swift */; };
+		551E13ECA6F2E63B17A779F5 /* OpenTodoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B610D5EBE4C399FF85C9BF /* OpenTodoModels.swift */; };
+		59566E8DCCDD2F062021041B /* OfflineOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4E7EB89C886E431F5D1255 /* OfflineOutbox.swift */; };
+		59719C987807392955562DA7 /* OtisWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4E317A2C481F707303926308 /* OtisWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5DBEF790F51B690B5732CC67 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC5F6709B7A479188D919B6 /* KeychainService.swift */; };
+		73E589464D73DA5B7855A0DA /* fractals-logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 99B18F62B347442FCC8AE6DE /* fractals-logo.png */; };
+		774103E0B59EFE7FEAF92C68 /* CraftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D869981DDEA6971396A2979 /* CraftTheme.swift */; };
+		7C4DB3B2A8D1A2430B10FF29 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 434056EC5E6E8D5B59920F9C /* Assets.xcassets */; };
+		83665D22F48F0E442EBBEB3B /* OpenTodoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC969D83AF454A857DDEF8A /* OpenTodoClient.swift */; };
+		89F84349A191707E4DFDD7BD /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97A1FDFA6C3D92D99201387 /* ShareViewController.swift */; };
+		8B17B2EBB02602021515F549 /* IOSQuickAddSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DFCC0B27B21131012D214B /* IOSQuickAddSheet.swift */; };
+		96F5C82B0E0809C4BF80CD96 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC5F6709B7A479188D919B6 /* KeychainService.swift */; };
+		A6F38253C4A39529FBB33290 /* CraftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D869981DDEA6971396A2979 /* CraftTheme.swift */; };
+		AD1B68B8899A660981631F8E /* OpenTodoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B610D5EBE4C399FF85C9BF /* OpenTodoModels.swift */; };
+		ADE806FC26A6BA14D7F54106 /* IOSConnectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A3B5DBE1658BEE7F3B2DE0 /* IOSConnectionSheet.swift */; };
+		B981F1470E889EFDB3B34133 /* OpenTodoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC969D83AF454A857DDEF8A /* OpenTodoClient.swift */; };
+		BCE248DA2964C8A8D6ABDFA9 /* OpenTodoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B610D5EBE4C399FF85C9BF /* OpenTodoModels.swift */; };
+		C46AA637CAD99F96AB0B1DE3 /* OfflineOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4E7EB89C886E431F5D1255 /* OfflineOutbox.swift */; };
+		CCD4FB0DCFCCF07B3B028232 /* IOSContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690C53B8B6CA74316A1EA4B4 /* IOSContentView.swift */; };
+		DB9EA4376555F3CE44333028 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC5F6709B7A479188D919B6 /* KeychainService.swift */; };
+		DE4DBD4B4FCA3EA3C6B56BEE /* OfflineOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4E7EB89C886E431F5D1255 /* OfflineOutbox.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		735DF5105DAABBBA60636A89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 835B2E78E458F3CC7E2C93C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 583104C8A706725D6B62F3DA;
+			remoteInfo = OtisWidget;
+		};
+		B165B2F6639BD4401F4C8AFD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 835B2E78E458F3CC7E2C93C4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC8BD2F389A719E8877AF32D;
+			remoteInfo = OtisShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7A9C891CE210C4F5C33D6CB5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				59719C987807392955562DA7 /* OtisWidget.appex in Embed Foundation Extensions */,
+				4766FB25D696BCBA505BD6A7 /* OtisShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05D2AE3CB6C71B251FF4786D /* OtisIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtisIOSApp.swift; sourceTree = "<group>"; };
+		0BC5F6709B7A479188D919B6 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		13CDD23145B933E506062F42 /* OtisShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OtisShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1FC969D83AF454A857DDEF8A /* OpenTodoClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenTodoClient.swift; sourceTree = "<group>"; };
+		20491FE96914ECB36A2456BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		242C39469283837F833297BA /* TodoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoStore.swift; sourceTree = "<group>"; };
+		254F49D5062D67E76AD37613 /* OtisIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OtisIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		297414668C462B34D6FA4937 /* OtisTodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtisTodayWidget.swift; sourceTree = "<group>"; };
+		3D869981DDEA6971396A2979 /* CraftTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraftTheme.swift; sourceTree = "<group>"; };
+		434056EC5E6E8D5B59920F9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4E317A2C481F707303926308 /* OtisWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OtisWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6806B0EB517F86032E6BCD6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		690C53B8B6CA74316A1EA4B4 /* IOSContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSContentView.swift; sourceTree = "<group>"; };
+		8A4E7EB89C886E431F5D1255 /* OfflineOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineOutbox.swift; sourceTree = "<group>"; };
+		99B18F62B347442FCC8AE6DE /* fractals-logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "fractals-logo.png"; sourceTree = "<group>"; };
+		A8B610D5EBE4C399FF85C9BF /* OpenTodoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenTodoModels.swift; sourceTree = "<group>"; };
+		B97A1FDFA6C3D92D99201387 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		D371B4B5F42C176F9E642B93 /* IOSTaskDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSTaskDetailSheet.swift; sourceTree = "<group>"; };
+		D4DFCC0B27B21131012D214B /* IOSQuickAddSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSQuickAddSheet.swift; sourceTree = "<group>"; };
+		EA05064E57940D81490D3B62 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F8A3B5DBE1658BEE7F3B2DE0 /* IOSConnectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSConnectionSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		23D0D424A43242F35BBCF21F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				434056EC5E6E8D5B59920F9C /* Assets.xcassets */,
+				99B18F62B347442FCC8AE6DE /* fractals-logo.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2E049638AEDD078E35E1BF0C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0BC5F6709B7A479188D919B6 /* KeychainService.swift */,
+				8A4E7EB89C886E431F5D1255 /* OfflineOutbox.swift */,
+				1FC969D83AF454A857DDEF8A /* OpenTodoClient.swift */,
+			);
+			name = Services;
+			path = Sources/Otis/Services;
+			sourceTree = "<group>";
+		};
+		5E2F26122EA2FF7A8D32FC42 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				254F49D5062D67E76AD37613 /* OtisIOS.app */,
+				13CDD23145B933E506062F42 /* OtisShareExtension.appex */,
+				4E317A2C481F707303926308 /* OtisWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6E525CF5CD85091A648C2D77 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				242C39469283837F833297BA /* TodoStore.swift */,
+			);
+			name = Store;
+			path = Sources/Otis/Store;
+			sourceTree = "<group>";
+		};
+		6E9E737D220DF0BCF8C659DF /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				3D869981DDEA6971396A2979 /* CraftTheme.swift */,
+			);
+			name = Theme;
+			path = Sources/Otis/Theme;
+			sourceTree = "<group>";
+		};
+		B508991D82B2CB200A0F79D6 = {
+			isa = PBXGroup;
+			children = (
+				C0E3B25AED12224A48DDDF5B /* Models */,
+				CE916A571F703AB637E7F465 /* OtisIOS */,
+				FDF4A250B2D16BCF904C9B03 /* OtisShareExtension */,
+				D69C8717100A069AE5B4FB16 /* OtisWidget */,
+				23D0D424A43242F35BBCF21F /* Resources */,
+				2E049638AEDD078E35E1BF0C /* Services */,
+				6E525CF5CD85091A648C2D77 /* Store */,
+				6E9E737D220DF0BCF8C659DF /* Theme */,
+				5E2F26122EA2FF7A8D32FC42 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C0E3B25AED12224A48DDDF5B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A8B610D5EBE4C399FF85C9BF /* OpenTodoModels.swift */,
+			);
+			name = Models;
+			path = Sources/Otis/Models;
+			sourceTree = "<group>";
+		};
+		CE916A571F703AB637E7F465 /* OtisIOS */ = {
+			isa = PBXGroup;
+			children = (
+				20491FE96914ECB36A2456BB /* Info.plist */,
+				F8A3B5DBE1658BEE7F3B2DE0 /* IOSConnectionSheet.swift */,
+				690C53B8B6CA74316A1EA4B4 /* IOSContentView.swift */,
+				D4DFCC0B27B21131012D214B /* IOSQuickAddSheet.swift */,
+				D371B4B5F42C176F9E642B93 /* IOSTaskDetailSheet.swift */,
+				05D2AE3CB6C71B251FF4786D /* OtisIOSApp.swift */,
+			);
+			name = OtisIOS;
+			path = Sources/OtisIOS;
+			sourceTree = "<group>";
+		};
+		D69C8717100A069AE5B4FB16 /* OtisWidget */ = {
+			isa = PBXGroup;
+			children = (
+				6806B0EB517F86032E6BCD6C /* Info.plist */,
+				297414668C462B34D6FA4937 /* OtisTodayWidget.swift */,
+			);
+			name = OtisWidget;
+			path = Sources/OtisWidget;
+			sourceTree = "<group>";
+		};
+		FDF4A250B2D16BCF904C9B03 /* OtisShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				EA05064E57940D81490D3B62 /* Info.plist */,
+				B97A1FDFA6C3D92D99201387 /* ShareViewController.swift */,
+			);
+			name = OtisShareExtension;
+			path = Sources/OtisShareExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04042D0508C2AA30E6BDFE7D /* OtisIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE46BA82C1C9E237593C0E4D /* Build configuration list for PBXNativeTarget "OtisIOS" */;
+			buildPhases = (
+				0B0B5ABC3CFB18035D300663 /* Sources */,
+				81634B85F81EDA6D811F91F2 /* Resources */,
+				7A9C891CE210C4F5C33D6CB5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				77CA3B45E69718C8FEC31A4A /* PBXTargetDependency */,
+				2189EF21C4FBA8A8FA71FCC8 /* PBXTargetDependency */,
+			);
+			name = OtisIOS;
+			packageProductDependencies = (
+			);
+			productName = OtisIOS;
+			productReference = 254F49D5062D67E76AD37613 /* OtisIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		583104C8A706725D6B62F3DA /* OtisWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 324F95E144547AD693DD4702 /* Build configuration list for PBXNativeTarget "OtisWidget" */;
+			buildPhases = (
+				CDA35006676555A45CFAD968 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OtisWidget;
+			packageProductDependencies = (
+			);
+			productName = OtisWidget;
+			productReference = 4E317A2C481F707303926308 /* OtisWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CC8BD2F389A719E8877AF32D /* OtisShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57F6517E93899881C6925447 /* Build configuration list for PBXNativeTarget "OtisShareExtension" */;
+			buildPhases = (
+				89048AD6DBF55A6CACA3795D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OtisShareExtension;
+			packageProductDependencies = (
+			);
+			productName = OtisShareExtension;
+			productReference = 13CDD23145B933E506062F42 /* OtisShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		835B2E78E458F3CC7E2C93C4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					04042D0508C2AA30E6BDFE7D = {
+						DevelopmentTeam = ZB4AZ43PV4;
+						ProvisioningStyle = Automatic;
+					};
+					583104C8A706725D6B62F3DA = {
+						DevelopmentTeam = ZB4AZ43PV4;
+						ProvisioningStyle = Automatic;
+					};
+					CC8BD2F389A719E8877AF32D = {
+						DevelopmentTeam = ZB4AZ43PV4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E5CD7BF5537E77DC0F18C3DA /* Build configuration list for PBXProject "Otis" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B508991D82B2CB200A0F79D6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5E2F26122EA2FF7A8D32FC42 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				04042D0508C2AA30E6BDFE7D /* OtisIOS */,
+				583104C8A706725D6B62F3DA /* OtisWidget */,
+				CC8BD2F389A719E8877AF32D /* OtisShareExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		81634B85F81EDA6D811F91F2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C4DB3B2A8D1A2430B10FF29 /* Assets.xcassets in Resources */,
+				73E589464D73DA5B7855A0DA /* fractals-logo.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0B0B5ABC3CFB18035D300663 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				774103E0B59EFE7FEAF92C68 /* CraftTheme.swift in Sources */,
+				ADE806FC26A6BA14D7F54106 /* IOSConnectionSheet.swift in Sources */,
+				CCD4FB0DCFCCF07B3B028232 /* IOSContentView.swift in Sources */,
+				8B17B2EBB02602021515F549 /* IOSQuickAddSheet.swift in Sources */,
+				07D97C34A950EFAAD5BFC684 /* IOSTaskDetailSheet.swift in Sources */,
+				5DBEF790F51B690B5732CC67 /* KeychainService.swift in Sources */,
+				59566E8DCCDD2F062021041B /* OfflineOutbox.swift in Sources */,
+				83665D22F48F0E442EBBEB3B /* OpenTodoClient.swift in Sources */,
+				AD1B68B8899A660981631F8E /* OpenTodoModels.swift in Sources */,
+				51E13B8F07229F7AAAEF9528 /* OtisIOSApp.swift in Sources */,
+				541CDB992D93DCA23C3CE0AA /* TodoStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		89048AD6DBF55A6CACA3795D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				075F6F9AEDC8C4A03F2F12DC /* CraftTheme.swift in Sources */,
+				DB9EA4376555F3CE44333028 /* KeychainService.swift in Sources */,
+				C46AA637CAD99F96AB0B1DE3 /* OfflineOutbox.swift in Sources */,
+				1CCA24CAC35F30500CC1E69E /* OpenTodoClient.swift in Sources */,
+				551E13ECA6F2E63B17A779F5 /* OpenTodoModels.swift in Sources */,
+				89F84349A191707E4DFDD7BD /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDA35006676555A45CFAD968 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6F38253C4A39529FBB33290 /* CraftTheme.swift in Sources */,
+				96F5C82B0E0809C4BF80CD96 /* KeychainService.swift in Sources */,
+				DE4DBD4B4FCA3EA3C6B56BEE /* OfflineOutbox.swift in Sources */,
+				B981F1470E889EFDB3B34133 /* OpenTodoClient.swift in Sources */,
+				BCE248DA2964C8A8D6ABDFA9 /* OpenTodoModels.swift in Sources */,
+				1A9093637C5194D4489AAAC0 /* OtisTodayWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2189EF21C4FBA8A8FA71FCC8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC8BD2F389A719E8877AF32D /* OtisShareExtension */;
+			targetProxy = B165B2F6639BD4401F4C8AFD /* PBXContainerItemProxy */;
+		};
+		77CA3B45E69718C8FEC31A4A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 583104C8A706725D6B62F3DA /* OtisWidget */;
+			targetProxy = 735DF5105DAABBBA60636A89 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		103CF282268642BC12F85236 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				INFOPLIST_FILE = Sources/OtisShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis.share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) OTIS_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		32CDFD0688703484A6545607 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				INFOPLIST_FILE = Sources/OtisWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) OTIS_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		51E5A6DA5EB4627833B84737 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/OtisIOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis;
+				PRODUCT_NAME = Otis;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6A3A1FD687E9AC9E18165C80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = ZB4AZ43PV4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		7F4B8002E24E9BA39C028900 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Sources/OtisIOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis;
+				PRODUCT_NAME = Otis;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8CBC952D37F576ECCAA8F928 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				INFOPLIST_FILE = Sources/OtisWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) OTIS_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A8A5BE1192887BC543B75548 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OtisIOS.entitlements;
+				INFOPLIST_FILE = Sources/OtisShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fractals.otis.share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) OTIS_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B19DC592DC86FDE1B4232BFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = ZB4AZ43PV4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		324F95E144547AD693DD4702 /* Build configuration list for PBXNativeTarget "OtisWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CBC952D37F576ECCAA8F928 /* Debug */,
+				32CDFD0688703484A6545607 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		57F6517E93899881C6925447 /* Build configuration list for PBXNativeTarget "OtisShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8A5BE1192887BC543B75548 /* Debug */,
+				103CF282268642BC12F85236 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE46BA82C1C9E237593C0E4D /* Build configuration list for PBXNativeTarget "OtisIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51E5A6DA5EB4627833B84737 /* Debug */,
+				7F4B8002E24E9BA39C028900 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5CD7BF5537E77DC0F18C3DA /* Build configuration list for PBXProject "Otis" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A3A1FD687E9AC9E18165C80 /* Debug */,
+				B19DC592DC86FDE1B4232BFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 835B2E78E458F3CC7E2C93C4 /* Project object */;
+}

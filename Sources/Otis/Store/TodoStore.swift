@@ -1,5 +1,8 @@
 import Foundation
 import Observation
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 struct TaskGroupSection: Identifiable {
     let id: String
@@ -29,27 +32,26 @@ final class TodoStore {
     var collapsedGroupIds: Set<String> = []
     var quickAddGroupId: String?
 
-    // Connection State
+    // Connection & Offline Outbox State
     var serverURL: String = KeychainService.serverURL
     var syncStatus: SyncStatus = .disconnected
     var showConnectionSheet: Bool = false
     var showNewProjectSheet: Bool = false
     var lastError: String?
+    var pendingOutboxCount: Int = 0
 
     private var client: OpenTodoClient?
     private var sseTask: Task<Void, Never>?
     private var sseDebounceTask: Task<Void, Never>?
 
     private var cacheURL: URL {
-        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = appSupport.appendingPathComponent("Otis", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("cache.json")
+        KeychainService.sharedContainerURL.appendingPathComponent("cache.json")
     }
 
     init() {
         loadCache()
-        if let token = KeychainService.loadToken(), !token.isEmpty {
+        pendingOutboxCount = OfflineOutbox.load().count
+        if let token = KeychainService.loadToken(), !token.isEmpty, !serverURL.isEmpty {
             client = OpenTodoClient(baseURL: serverURL, token: token)
             Task {
                 await syncNow()
@@ -66,7 +68,7 @@ final class TodoStore {
 
     var hasToken: Bool {
         guard let t = KeychainService.loadToken() else { return false }
-        return !t.isEmpty
+        return !t.isEmpty && !serverURL.isEmpty
     }
 
     var selectedTask: OTTask? {
@@ -119,7 +121,18 @@ final class TodoStore {
         syncStatus = .disconnected
     }
 
-    // MARK: - Sync
+    func handleSceneBecameActive() {
+        guard let token = KeychainService.loadToken(), !token.isEmpty, !serverURL.isEmpty else { return }
+        if client == nil {
+            client = OpenTodoClient(baseURL: serverURL, token: token)
+        }
+        Task {
+            await syncNow()
+            startSSE(baseURL: serverURL, token: token)
+        }
+    }
+
+    // MARK: - Sync & Outbox Flush
 
     func syncNow() async {
         guard let client else {
@@ -128,6 +141,12 @@ final class TodoStore {
         }
         syncStatus = .syncing
         lastError = nil
+
+        // 1. Flush any queued offline mutations (including tasks added from the Share Extension)
+        let remaining = await OfflineOutbox.flush(using: client)
+        pendingOutboxCount = remaining.count
+
+        // 2. Fetch fresh server state
         do {
             async let fetchedTasks = client.fetchTasks()
             async let fetchedProjects = client.fetchProjects()
@@ -141,9 +160,10 @@ final class TodoStore {
             self.labels = l
             self.syncStatus = .synced(Date())
             saveCache()
+            exportWidgetSnapshot()
         } catch {
             self.lastError = error.localizedDescription
-            self.syncStatus = .error("Sync failed")
+            self.syncStatus = .error("Offline")
         }
     }
 
@@ -168,7 +188,7 @@ final class TodoStore {
         }
     }
 
-    // MARK: - Local Cache
+    // MARK: - Local Cache & Widget Snapshot
 
     private func loadCache() {
         guard let data = try? Data(contentsOf: cacheURL),
@@ -192,6 +212,45 @@ final class TodoStore {
         }
     }
 
+    private func exportWidgetSnapshot() {
+        let openTopLevel = tasks.filter { !$0.isDeleted && !$0.isSubtask && !$0.isCompleted }
+        let dueTodayOrOverdue = openTopLevel
+            .filter { task in
+                guard let due = task.due else { return false }
+                return due.isToday || due.isOverdue
+            }
+            .sorted { lhs, rhs in
+                if lhs.priority != rhs.priority { return lhs.priority < rhs.priority }
+                return (lhs.due?.date ?? "") < (rhs.due?.date ?? "")
+            }
+
+        let overdueCount = dueTodayOrOverdue.filter { $0.due?.isOverdue == true }.count
+        let todayCount = dueTodayOrOverdue.count
+
+        let snapshotTasks = dueTodayOrOverdue.prefix(6).map { task in
+            WidgetSnapshotTask(
+                id: task.id,
+                title: task.title.isEmpty ? "Untitled task" : task.title,
+                dueLabel: task.due?.displayLabel ?? "Today",
+                isOverdue: task.due?.isOverdue == true,
+                isToday: task.due?.isToday == true,
+                projectName: projectName(for: task.projectId),
+                priority: task.priority
+            )
+        }
+
+        let snapshot = WidgetSnapshot(
+            updatedAt: Date(),
+            todayCount: todayCount,
+            overdueCount: overdueCount,
+            tasks: snapshotTasks
+        )
+        OfflineOutbox.saveWidgetSnapshot(snapshot)
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+    }
+
     // MARK: - Filtering & Grouping
 
     func projectName(for projectId: String?) -> String {
@@ -212,7 +271,6 @@ final class TodoStore {
             guard !task.isDeleted, !task.isSubtask else { return false }
             if !showCompleted && task.isCompleted { return false }
 
-            // Sidebar scope
             switch destination {
             case .allTasks:
                 break
@@ -235,7 +293,6 @@ final class TodoStore {
                 guard task.labels.contains(labelName) else { return false }
             }
 
-            // Search filter
             if !query.isEmpty {
                 let inTitle = task.title.lowercased().contains(query)
                 let inDesc = task.description.lowercased().contains(query)
@@ -258,7 +315,6 @@ final class TodoStore {
     var groupedSections: [TaskGroupSection] {
         let visible = filteredTopLevelTasks
 
-        // When inside a single project, group by OpenTodo sections (or single group if none)
         if case .project(let projectId) = destination {
             let projSections = sections.filter { $0.projectId == projectId }
             if projSections.isEmpty {
@@ -297,7 +353,6 @@ final class TodoStore {
             return result
         }
 
-        // Default Craft Tasks grouping: Inbox first, then active projects that have visible tasks
         var groups: [TaskGroupSection] = []
         let inboxTasks = visible.filter { $0.projectId == nil || $0.projectId?.isEmpty == true }
         if !inboxTasks.isEmpty || (destination == .tasks && (activeFilter == .inbox || activeFilter == .all)) {
@@ -326,9 +381,17 @@ final class TodoStore {
         return groups
     }
 
-    // MARK: - Task Mutations (Optimistic + Sync)
+    // MARK: - Task Mutations (Optimistic + Offline Outbox Fallback)
 
-    func createTask(title: String, projectId: String? = nil, parentId: String? = nil, dueDate: String? = nil) async {
+    func createTask(
+        title: String,
+        description: String = "",
+        projectId: String? = nil,
+        parentId: String? = nil,
+        dueDate: String? = nil,
+        priority: Int = 4,
+        labels: [String] = []
+    ) async {
         let cleaned = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty else { return }
 
@@ -342,21 +405,42 @@ final class TodoStore {
         let optimistic = OTTask(
             id: tempId,
             title: cleaned,
+            description: description,
             due: resolvedDue.map { OTDue(date: $0) },
+            priority: priority,
             projectId: resolvedProject,
             parentId: parentId,
+            labels: labels,
             createdAt: Date().timeIntervalSince1970 * 1000
         )
         tasks.insert(optimistic, at: 0)
         saveCache()
+        exportWidgetSnapshot()
 
-        guard let client else { return }
+        guard let client else {
+            OfflineOutbox.enqueue(.createTask(
+                tempId: tempId,
+                title: cleaned,
+                description: description,
+                projectId: resolvedProject,
+                parentId: parentId,
+                dueDate: resolvedDue,
+                priority: priority,
+                labels: labels
+            ))
+            pendingOutboxCount = OfflineOutbox.load().count
+            return
+        }
+
         do {
             let created = try await client.createTask(
                 title: cleaned,
+                description: description,
                 projectId: resolvedProject,
                 parentId: parentId,
-                dueDate: resolvedDue
+                dueDate: resolvedDue,
+                priority: priority,
+                labels: labels
             )
             if let idx = tasks.firstIndex(where: { $0.id == tempId }) {
                 tasks[idx] = created
@@ -365,8 +449,20 @@ final class TodoStore {
             }
             if selectedTaskId == tempId { selectedTaskId = created.id }
             saveCache()
+            exportWidgetSnapshot()
         } catch {
-            lastError = error.localizedDescription
+            OfflineOutbox.enqueue(.createTask(
+                tempId: tempId,
+                title: cleaned,
+                description: description,
+                projectId: resolvedProject,
+                parentId: parentId,
+                dueDate: resolvedDue,
+                priority: priority,
+                labels: labels
+            ))
+            pendingOutboxCount = OfflineOutbox.load().count
+            lastError = "Queued offline (\(pendingOutboxCount) pending)"
         }
     }
 
@@ -376,18 +472,28 @@ final class TodoStore {
             tasks[idx].completedAt = newCompletedAt
         }
         saveCache()
+        exportWidgetSnapshot()
 
-        guard let client else { return }
         let fields: [String: Any] = ["completed_at": newCompletedAt ?? NSNull()]
+        guard let body = try? JSONSerialization.data(withJSONObject: fields) else { return }
+
+        guard let client else {
+            OfflineOutbox.enqueue(.patchTask(id: task.id, jsonBody: body))
+            pendingOutboxCount = OfflineOutbox.load().count
+            return
+        }
+
         do {
-            let body = try JSONSerialization.data(withJSONObject: fields)
             let updated = try await client.patchTask(id: task.id, jsonBody: body)
             if let idx = tasks.firstIndex(where: { $0.id == task.id }) {
                 tasks[idx] = updated
             }
             saveCache()
+            exportWidgetSnapshot()
         } catch {
-            lastError = error.localizedDescription
+            OfflineOutbox.enqueue(.patchTask(id: task.id, jsonBody: body))
+            pendingOutboxCount = OfflineOutbox.load().count
+            lastError = "Queued offline (\(pendingOutboxCount) pending)"
         }
     }
 
@@ -434,17 +540,27 @@ final class TodoStore {
             }
         }
         saveCache()
+        exportWidgetSnapshot()
 
-        guard let client, !fields.isEmpty else { return }
+        guard !fields.isEmpty, let body = try? JSONSerialization.data(withJSONObject: fields) else { return }
+
+        guard let client else {
+            OfflineOutbox.enqueue(.patchTask(id: id, jsonBody: body))
+            pendingOutboxCount = OfflineOutbox.load().count
+            return
+        }
+
         do {
-            let body = try JSONSerialization.data(withJSONObject: fields)
             let updated = try await client.patchTask(id: id, jsonBody: body)
             if let idx = tasks.firstIndex(where: { $0.id == id }) {
                 tasks[idx] = updated
             }
             saveCache()
+            exportWidgetSnapshot()
         } catch {
-            lastError = error.localizedDescription
+            OfflineOutbox.enqueue(.patchTask(id: id, jsonBody: body))
+            pendingOutboxCount = OfflineOutbox.load().count
+            lastError = "Queued offline (\(pendingOutboxCount) pending)"
         }
     }
 
@@ -452,25 +568,40 @@ final class TodoStore {
         tasks.removeAll { $0.id == task.id }
         if selectedTaskId == task.id { selectedTaskId = nil }
         saveCache()
+        exportWidgetSnapshot()
 
-        guard let client else { return }
+        guard let client else {
+            OfflineOutbox.enqueue(.deleteTask(id: task.id))
+            pendingOutboxCount = OfflineOutbox.load().count
+            return
+        }
+
         do {
             try await client.deleteTask(id: task.id)
         } catch {
-            lastError = error.localizedDescription
+            OfflineOutbox.enqueue(.deleteTask(id: task.id))
+            pendingOutboxCount = OfflineOutbox.load().count
+            lastError = "Queued offline (\(pendingOutboxCount) pending)"
         }
     }
 
     func createProject(name: String) async {
         let cleaned = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cleaned.isEmpty, let client else { return }
+        guard !cleaned.isEmpty else { return }
+        guard let client else {
+            OfflineOutbox.enqueue(.createProject(name: cleaned))
+            pendingOutboxCount = OfflineOutbox.load().count
+            return
+        }
         do {
             let created = try await client.createProject(name: cleaned)
             projects.append(created)
             destination = .project(created.id)
             saveCache()
         } catch {
-            lastError = error.localizedDescription
+            OfflineOutbox.enqueue(.createProject(name: cleaned))
+            pendingOutboxCount = OfflineOutbox.load().count
+            lastError = "Queued offline (\(pendingOutboxCount) pending)"
         }
     }
 
