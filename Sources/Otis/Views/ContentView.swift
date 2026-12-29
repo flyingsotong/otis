@@ -722,7 +722,7 @@ struct ContentView: View {
                 .help("Add task to \(group.title)")
             }
             .padding(.trailing, 8)
-            .padding(.vertical, 4)
+            .padding(.vertical, 8)
 
             // Inline Quick Add input (checkbox aligned at exact 19pt with group icon)
             if store.quickAddGroupId == group.id {

@@ -229,10 +229,11 @@ struct IOSContentView: View {
                     }
                 } label: {
                     Text(tab.rawValue)
-                        .font(.system(size: 13, weight: isActive ? .semibold : .regular))
+                        .font(.system(size: 13.5, weight: isActive ? .semibold : .medium))
                         .foregroundStyle(isActive ? palette.ink : palette.ink2)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6.5)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 6)
                         .background(
                             Capsule()
                                 .fill(isActive ? palette.pillActive : Color.clear)
@@ -241,10 +242,10 @@ struct IOSContentView: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(3)
+        .padding(4)
         .craftGlassCapsule(palette: palette)
         .padding(.horizontal, 14)
-        .padding(.bottom, 10)
+        .padding(.bottom, 12)
     }
 
     // MARK: - Single Floating Curved Craft Sheet
@@ -311,7 +312,7 @@ struct IOSContentView: View {
                             } header: {
                                 groupHeader(group, isCollapsed: isCollapsed)
                                     .textCase(nil)
-                                    .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 4, trailing: 16))
+                                    .listRowInsets(EdgeInsets(top: 10, leading: 18, bottom: 8, trailing: 18))
                             }
                         }
 
@@ -351,32 +352,34 @@ struct IOSContentView: View {
     }
 
     private func groupHeader(_ group: TaskGroupSection, isCollapsed: Bool) -> some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 10) {
             Button {
                 withAnimation(.easeInOut(duration: 0.16)) {
                     store.toggleGroupCollapsed(group.id)
                 }
             } label: {
-                HStack(spacing: 7) {
+                HStack(spacing: 9) {
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 10.5, weight: .medium))
+                        .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(palette.ink3)
                         .rotationEffect(.degrees(isCollapsed ? -90 : 0))
-                        .frame(width: 12)
+                        .frame(width: 14)
 
                     Image(systemName: group.isInbox ? "tray" : "doc.text")
-                        .font(.system(size: 14, weight: .regular))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundStyle(palette.ink3)
 
                     Text(group.title)
-                        .font(.system(size: 14.5, weight: .semibold))
-                        .tracking(-0.15)
+                        .font(.system(size: 15.5, weight: .semibold))
+                        .tracking(-0.2)
                         .foregroundStyle(palette.ink)
 
                     Text("\(group.tasks.count)")
-                        .font(.system(size: 12.5))
+                        .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(palette.ink3)
                 }
+                .padding(.vertical, 8)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
@@ -387,8 +390,9 @@ struct IOSContentView: View {
                 showQuickAdd = true
             } label: {
                 Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 17))
+                    .font(.system(size: 18))
                     .foregroundStyle(palette.ink4)
+                    .padding(4)
             }
             .buttonStyle(.plain)
         }
