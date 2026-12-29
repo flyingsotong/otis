@@ -46,10 +46,10 @@ struct CraftPalette: Sendable {
     var pillActive: Color { isDark ? Color.white.opacity(0.13) : Color.black.opacity(0.072) }
     var hairline: Color { isDark ? Color.white.opacity(0.075) : Color.black.opacity(0.055) }
     var checkBorder: Color { isDark ? Color(hex: 0x636366) : Color(hex: 0xB4B4B9) }
-    var ink: Color { isDark ? Color(hex: 0xF5F5F7) : Color(hex: 0x1D1D1F) }
-    var ink2: Color { isDark ? Color(hex: 0xAEAEB2) : Color(hex: 0x515154) }
-    var ink3: Color { Color(hex: 0x8E8E93) }
-    var ink4: Color { isDark ? Color(hex: 0x48484A) : Color(hex: 0xC7C7CC) }
+    var ink: Color { isDark ? Color(hex: 0xF5F5F7) : Color(hex: 0x141416) }
+    var ink2: Color { isDark ? Color(hex: 0xB8B8BE) : Color(hex: 0x3C3C43) }
+    var ink3: Color { isDark ? Color(hex: 0x8E8E93) : Color(hex: 0x6E6E73) }
+    var ink4: Color { isDark ? Color(hex: 0x48484A) : Color(hex: 0xAEAEB2) }
     var todayBlue: Color { isDark ? Color(hex: 0x3898FF) : Color(hex: 0x007AFF) }
     var overdueRed: Color { isDark ? Color(hex: 0xFF6961) : Color(hex: 0xD93829) }
     var plusBg: Color { isDark ? Color(hex: 0xF5F5F7) : Color(hex: 0x3A3A3C) }
@@ -61,6 +61,68 @@ struct CraftPalette: Sendable {
     var sheetShadowFar: Color { isDark ? Color.black.opacity(0.42) : Color.black.opacity(0.055) }
     var controlStroke: Color { isDark ? Color.white.opacity(0.08) : Color.black.opacity(0.055) }
     var controlShadow: Color { isDark ? Color.black.opacity(0.26) : Color.black.opacity(0.045) }
+}
+
+extension View {
+    /// Applies Apple Liquid Glass on macOS 26+ / iOS 26+ for floating chrome pills,
+    /// with a clean Craft capsule fallback on earlier OS versions.
+    @ViewBuilder
+    func craftGlassCapsule(palette: CraftPalette, interactive: Bool = true) -> some View {
+        #if os(macOS)
+        if #available(macOS 26.0, *) {
+            self.glassEffect(interactive ? .regular.interactive() : .regular, in: .capsule)
+        } else {
+            self.background(
+                Capsule()
+                    .fill(palette.sheetPure)
+                    .shadow(color: palette.controlShadow, radius: 2, x: 0, y: 1)
+                    .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.6))
+            )
+        }
+        #elseif os(iOS)
+        if #available(iOS 26.0, *) {
+            self.glassEffect(interactive ? .regular.interactive() : .regular, in: .capsule)
+        } else {
+            self.background(
+                Capsule()
+                    .fill(palette.sheetPure)
+                    .shadow(color: palette.controlShadow, radius: 3, x: 0, y: 1)
+                    .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.6))
+            )
+        }
+        #else
+        self
+        #endif
+    }
+
+    @ViewBuilder
+    func craftGlassCircle(palette: CraftPalette, interactive: Bool = true) -> some View {
+        #if os(macOS)
+        if #available(macOS 26.0, *) {
+            self.glassEffect(interactive ? .regular.interactive() : .regular, in: .circle)
+        } else {
+            self.background(
+                Circle()
+                    .fill(palette.sheetPure)
+                    .shadow(color: palette.controlShadow, radius: 2, x: 0, y: 1)
+                    .overlay(Circle().strokeBorder(palette.controlStroke, lineWidth: 0.6))
+            )
+        }
+        #elseif os(iOS)
+        if #available(iOS 26.0, *) {
+            self.glassEffect(interactive ? .regular.interactive() : .regular, in: .circle)
+        } else {
+            self.background(
+                Circle()
+                    .fill(palette.sheetPure)
+                    .shadow(color: palette.controlShadow, radius: 3, x: 0, y: 1)
+                    .overlay(Circle().strokeBorder(palette.controlStroke, lineWidth: 0.6))
+            )
+        }
+        #else
+        self
+        #endif
+    }
 }
 
 extension Color {

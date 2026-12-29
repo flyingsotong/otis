@@ -266,7 +266,7 @@ struct ContentView: View {
                     .foregroundStyle(iconColor ?? (isSelected ? palette.ink : palette.ink3))
                     .frame(width: 18)
                 Text(title)
-                    .font(.system(size: 13, weight: isSelected ? .medium : .regular))
+                    .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
                     .foregroundStyle(isSelected ? palette.ink : palette.ink2)
                     .lineLimit(1)
                 Spacer()
@@ -300,23 +300,18 @@ struct ContentView: View {
                 .buttonStyle(.plain)
             }
 
-            // Floating white tab pill
+            // Floating Liquid Glass tab pill
             HStack(spacing: 7) {
                 Image(systemName: tabIcon)
-                    .font(.system(size: 12.5, weight: .regular))
+                    .font(.system(size: 12.5, weight: .medium))
                     .foregroundStyle(palette.ink2)
                 Text(store.currentTitle)
-                    .font(.system(size: 13, weight: .medium))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(palette.ink)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 5.5)
-            .background(
-                Capsule()
-                    .fill(palette.tabPill)
-                    .shadow(color: palette.controlShadow, radius: 3, x: 0, y: 1)
-                    .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.5))
-            )
+            .craftGlassCapsule(palette: palette)
 
             Button {
                 store.quickAddGroupId = store.groupedSections.first?.id ?? "inbox"
@@ -342,12 +337,12 @@ struct ContentView: View {
                         .fill(statusDotColor)
                         .frame(width: 6, height: 6)
                     Text(store.hasToken ? store.hostDisplayName : "Connect VPS")
-                        .font(.system(size: 12))
-                        .foregroundStyle(palette.ink3)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(palette.ink2)
                 }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .contentShape(Rectangle())
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .craftGlassCapsule(palette: palette)
             }
             .buttonStyle(.plain)
             .help("Server & Sync Settings (⌘,)")
@@ -471,7 +466,7 @@ struct ContentView: View {
                 }
                 .padding(2)
                 .frame(height: 28)
-                .background(floatingControlPill)
+                .craftGlassCapsule(palette: palette)
             }
 
             // Density toggle capsule (exact 28pt height)
@@ -502,7 +497,7 @@ struct ContentView: View {
             }
             .padding(2)
             .frame(height: 28)
-            .background(floatingControlPill)
+            .craftGlassCapsule(palette: palette)
 
             // Options menu capsule
             Menu {
@@ -533,10 +528,10 @@ struct ContentView: View {
                 }
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 12.5))
+                    .font(.system(size: 12.5, weight: .medium))
                     .foregroundStyle(palette.ink2)
                     .frame(width: 28, height: 28)
-                    .background(floatingControlPill)
+                    .craftGlassCircle(palette: palette)
             }
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
@@ -565,7 +560,7 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 10)
                 .frame(height: 28)
-                .background(floatingControlPill)
+                .craftGlassCapsule(palette: palette)
                 .onAppear { searchFocused = true }
             } else {
                 Button {
@@ -575,7 +570,7 @@ struct ContentView: View {
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "magnifyingglass")
-                            .font(.system(size: 12))
+                            .font(.system(size: 12, weight: .medium))
                         Image(systemName: "chevron.down")
                             .font(.system(size: 8.5, weight: .semibold))
                             .foregroundStyle(palette.ink3)
@@ -583,7 +578,7 @@ struct ContentView: View {
                     .foregroundStyle(palette.ink2)
                     .padding(.horizontal, 10)
                     .frame(height: 28)
-                    .background(floatingControlPill)
+                    .craftGlassCapsule(palette: palette)
                 }
                 .buttonStyle(.plain)
                 .help("Search (⌘K)")
@@ -888,7 +883,7 @@ private struct TaskRowView: View {
 
             VStack(alignment: .leading, spacing: 2.5) {
                 Text(task.title.isEmpty ? "Untitled task" : task.title)
-                    .font(.system(size: 13.5, weight: .regular))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(task.isCompleted ? palette.ink3 : palette.ink)
                     .strikethrough(task.isCompleted, color: palette.ink3)
                     .lineLimit(2)
@@ -897,7 +892,7 @@ private struct TaskRowView: View {
                     HStack(spacing: 8) {
                         if let due = task.due {
                             Text(due.displayLabel)
-                                .font(.system(size: 12))
+                                .font(.system(size: 12, weight: (due.isToday || due.isOverdue) ? .medium : .regular))
                                 .foregroundStyle(dateColor)
                         } else {
                             Text("Someday")
@@ -906,7 +901,7 @@ private struct TaskRowView: View {
                         }
 
                         Text(projectName)
-                            .font(.system(size: 12))
+                            .font(.system(size: 12, weight: .regular))
                             .foregroundStyle(palette.ink3)
 
                         if subtaskCount > 0 {

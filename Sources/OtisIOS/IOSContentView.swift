@@ -125,12 +125,7 @@ struct IOSContentView: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(palette.ink2)
                     .frame(width: 34, height: 34)
-                    .background(
-                        Circle()
-                            .fill(palette.sheetPure)
-                            .shadow(color: palette.controlShadow, radius: 3, y: 1)
-                            .overlay(Circle().strokeBorder(palette.controlStroke, lineWidth: 0.6))
-                    )
+                    .craftGlassCircle(palette: palette)
             }
             .buttonStyle(.plain)
 
@@ -152,17 +147,12 @@ struct IOSContentView: View {
                         .frame(width: 6.5, height: 6.5)
                     Text(statusPillLabel)
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(palette.ink3)
+                        .foregroundStyle(palette.ink2)
                         .lineLimit(1)
                 }
                 .padding(.horizontal, 11)
                 .padding(.vertical, 6.5)
-                .background(
-                    Capsule()
-                        .fill(palette.sheetPure)
-                        .shadow(color: palette.controlShadow, radius: 3, y: 1)
-                        .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.6))
-                )
+                .craftGlassCapsule(palette: palette)
             }
             .buttonStyle(.plain)
         }
@@ -252,12 +242,7 @@ struct IOSContentView: View {
             }
         }
         .padding(3)
-        .background(
-            Capsule()
-                .fill(palette.sheetPure)
-                .shadow(color: palette.controlShadow, radius: 3, y: 1)
-                .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.6))
-        )
+        .craftGlassCapsule(palette: palette)
         .padding(.horizontal, 14)
         .padding(.bottom, 10)
     }
@@ -475,12 +460,7 @@ struct IOSContentView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
-        .background(
-            Capsule()
-                .fill(palette.sheetPure)
-                .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.52 : 0.13), radius: 18, x: 0, y: 8)
-                .overlay(Capsule().strokeBorder(palette.controlStroke, lineWidth: 0.7))
-        )
+        .craftGlassCapsule(palette: palette)
     }
 
     private var emptyConnectState: some View {
@@ -712,18 +692,18 @@ private struct IOSTaskRow: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(task.title.isEmpty ? "Untitled task" : task.title)
-                    .font(.system(size: 15, weight: .regular))
+                    .font(.system(size: 15.5, weight: .medium))
                     .foregroundStyle(task.isCompleted ? palette.ink3 : palette.ink)
                     .strikethrough(task.isCompleted, color: palette.ink3)
                     .lineLimit(2)
 
                 HStack(spacing: 8) {
                     Text(task.due?.displayLabel ?? "Someday")
-                        .font(.system(size: 12.5))
+                        .font(.system(size: 12.5, weight: (task.due?.isToday == true || task.due?.isOverdue == true) ? .medium : .regular))
                         .foregroundStyle(dateColor)
 
                     Text(projectName)
-                        .font(.system(size: 12.5))
+                        .font(.system(size: 12.5, weight: .regular))
                         .foregroundStyle(palette.ink3)
 
                     if subtaskCount > 0 {

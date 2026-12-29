@@ -29,7 +29,9 @@ final class TodoStore {
     var showCompleted: Bool = false
     var isCompactDensity: Bool = false
     var selectedTaskId: String?
-    var collapsedGroupIds: Set<String> = []
+    var collapsedGroupIds: Set<String> = Set(
+        KeychainService.sharedDefaults.stringArray(forKey: "otis.collapsedGroupIds") ?? []
+    )
     var quickAddGroupId: String?
 
     // Connection & Offline Outbox State
@@ -618,5 +620,6 @@ final class TodoStore {
         } else {
             collapsedGroupIds.insert(id)
         }
+        KeychainService.sharedDefaults.set(Array(collapsedGroupIds), forKey: "otis.collapsedGroupIds")
     }
 }
