@@ -329,18 +329,16 @@ struct IOSContentView: View {
                 }
             }
 
-            // Soft bottom fade
-            LinearGradient(
-                colors: [palette.sheet.opacity(0), palette.sheet.opacity(0.94), palette.sheet],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 54)
-            .allowsHitTesting(false)
-
-            // Floating Bottom Craft Pill Dock (thumb-zone)
-            floatingBottomDock
+            // Floating Bottom Craft Pill Dock (Liquid Glass over scrolling tasks)
+            if #available(iOS 26.0, *) {
+                GlassEffectContainer(spacing: 10) {
+                    floatingBottomDock
+                }
                 .padding(.bottom, 14)
+            } else {
+                floatingBottomDock
+                    .padding(.bottom, 14)
+            }
         }
         .background(palette.sheet)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

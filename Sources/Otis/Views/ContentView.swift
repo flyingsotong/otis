@@ -30,7 +30,14 @@ struct ContentView: View {
                     .padding(.leading, sidebarVisible ? 0 : 10)
             }
         }
-        .background(palette.frame.ignoresSafeArea())
+        .background {
+            ZStack {
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                palette.frame.opacity(colorScheme == .dark ? 0.52 : 0.45)
+            }
+            .ignoresSafeArea()
+        }
         .sheet(isPresented: $store.showConnectionSheet) {
             ConnectionSheetView(store: store, palette: palette)
         }
@@ -375,19 +382,19 @@ struct ContentView: View {
 
     private var floatingCurvedSheet: some View {
         HStack(spacing: 0) {
-            ZStack(alignment: .bottom) {
-                VStack(spacing: 0) {
-                    sheetHeaderBar
-                    sheetBody
-                }
+            ZStack(alignment: .top) {
+                sheetBody
 
-                // Soft bottom edge fade matching Craft's curved sheet
+                // Floating Liquid Glass header bar riding above the scrolling task stream
+                sheetHeaderBar
+            }
+            .overlay(alignment: .bottom) {
                 LinearGradient(
-                    colors: [palette.sheet.opacity(0), palette.sheet.opacity(0.95), palette.sheet],
+                    colors: [palette.sheet.opacity(0), palette.sheet.opacity(0.92), palette.sheet],
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .frame(height: 36)
+                .frame(height: 28)
                 .allowsHitTesting(false)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -441,6 +448,21 @@ struct ContentView: View {
 
             Spacer()
 
+            if #available(macOS 26.0, *) {
+                GlassEffectContainer(spacing: 8) {
+                    toolbarControlsRow
+                }
+            } else {
+                toolbarControlsRow
+            }
+        }
+        .padding(.horizontal, 20)
+        .frame(height: 54)
+    }
+
+    @ViewBuilder
+    private var toolbarControlsRow: some View {
+        HStack(spacing: 8) {
             // Floating [ Inbox | Today | Upcoming | All ] pill (exact 28pt height)
             if store.destination == .tasks {
                 HStack(spacing: 1) {
@@ -452,7 +474,7 @@ struct ContentView: View {
                             }
                         } label: {
                             Text(tab.rawValue)
-                                .font(.system(size: 12.5, weight: isActive ? .medium : .regular))
+                                .font(.system(size: 12.5, weight: isActive ? .semibold : .medium))
                                 .foregroundStyle(isActive ? palette.ink : palette.ink2)
                                 .padding(.horizontal, 10)
                                 .frame(height: 24)
@@ -584,8 +606,6 @@ struct ContentView: View {
                 .help("Search (⌘K)")
             }
         }
-        .padding(.horizontal, 20)
-        .frame(height: 52)
     }
 
     private var floatingControlPill: some View {
@@ -645,7 +665,7 @@ struct ContentView: View {
                 .frame(maxWidth: 680, alignment: .leading)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 36)
-                .padding(.top, 14)
+                .padding(.top, 64)
                 .padding(.bottom, 52)
             }
         }
