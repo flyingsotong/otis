@@ -35,6 +35,12 @@ struct IOSTaskDetailSheet: View {
                             .onSubmit { saveTitle() }
                     }
 
+                    TaskLinkPills(
+                        links: OTLinkHelper.extractLinks(from: titleDraft),
+                        palette: palette,
+                        fontSize: 12.5
+                    )
+
                     // Quick Schedule Pills
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Schedule")
@@ -161,6 +167,13 @@ struct IOSTaskDetailSheet: View {
                                             .strokeBorder(palette.hairline, lineWidth: 0.75)
                                     )
                             )
+
+                        TaskLinkPills(
+                            links: OTLinkHelper.extractLinks(from: notesDraft),
+                            palette: palette,
+                            fontSize: 12.5
+                        )
+                        .padding(.top, 2)
                     }
 
                     // Subtasks
@@ -180,9 +193,10 @@ struct IOSTaskDetailSheet: View {
                                 ) {
                                     Task { await store.toggleCompletion(sub) }
                                 }
-                                Text(sub.title)
+                                Text(OTLinkHelper.attributedText(sub.title, linkColor: palette.todayBlue))
                                     .font(.system(size: 14.5))
                                     .foregroundStyle(sub.isCompleted ? palette.ink3 : palette.ink)
+                                    .tint(palette.todayBlue)
                                     .strikethrough(sub.isCompleted)
                                 Spacer()
                             }

@@ -55,6 +55,11 @@ struct TaskInspectorView: View {
                             .onSubmit { saveTitle() }
                     }
 
+                    TaskLinkPills(
+                        links: OTLinkHelper.extractLinks(from: titleDraft),
+                        palette: palette
+                    )
+
                     // Quick Schedule Pills
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Schedule")
@@ -194,6 +199,12 @@ struct TaskInspectorView: View {
                                             .strokeBorder(palette.hairline, lineWidth: 0.75)
                                     )
                             )
+
+                        TaskLinkPills(
+                            links: OTLinkHelper.extractLinks(from: notesDraft),
+                            palette: palette
+                        )
+                        .padding(.top, 2)
                     }
 
                     // Subtasks
@@ -212,9 +223,10 @@ struct TaskInspectorView: View {
                                 ) {
                                     Task { await store.toggleCompletion(sub) }
                                 }
-                                Text(sub.title)
+                                Text(OTLinkHelper.attributedText(sub.title, linkColor: palette.todayBlue))
                                     .font(.system(size: 13))
                                     .foregroundStyle(sub.isCompleted ? palette.ink3 : palette.ink)
+                                    .tint(palette.todayBlue)
                                     .strikethrough(sub.isCompleted)
                                 Spacer()
                             }

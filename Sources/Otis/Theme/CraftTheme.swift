@@ -251,3 +251,163 @@ enum FractalsFeedback {
         #endif
     }
 }
+
+// MARK: - Task Link Detection & Clickable Rendering
+
+struct OTDetectedLink: Identifiable, Hashable, Sendable {
+    let id: String
+    let label: String
+    let url: URL
+}
+
+enum OTLinkHelper {
+    private static let markdownLinkPattern = #"\[([^\]]+)\]\((https?://[^\s\)]+|mailto:[^\s\)]+)\)"#
+
+    /// Builds an `AttributedString` where both Markdown links `[label](url)` and raw URLs
+    /// (`https://...`, `www....`, bare domains, `mailto:...`) are directly clickable in SwiftUI `Text`.
+    static func attributedText(_ raw: String, linkColor: Color) -> AttributedString {
+        guard !raw.isEmpty else { return AttributedString("") }
+
+        let ns = raw as NSString
+        let fullRange = NSRange(location: 0, length: ns.length)
+
+        var result = AttributedString()
+        var cursor = 0
+
+        if let regex = try? NSRegularExpression(pattern: markdownLinkPattern) {
+            let matches = regex.matches(in: raw, range: fullRange)
+            for match in matches {
+                guard match.range.location >= cursor else { continue }
+                if match.range.location > cursor {
+                    let plainSlice = ns.substring(with: NSRange(location: cursor, length: match.range.location - cursor))
+                    result.append(linkifyPlainText(plainSlice, linkColor: linkColor))
+                }
+                let label = ns.substring(with: match.range(at: 1))
+                let urlStr = ns.substring(with: match.range(at: 2))
+                if let url = URL(string: urlStr) {
+                    var linkAttr = AttributedString(label)
+                    linkAttr.link = url
+                    linkAttr.foregroundColor = linkColor
+                    linkAttr.underlineStyle = .single
+                    result.append(linkAttr)
+                } else {
+                    result.append(AttributedString(ns.substring(with: match.range)))
+                }
+                cursor = match.range.location + match.range.length
+            }
+        }
+
+        if cursor < ns.length {
+            let tail = ns.substring(with: NSRange(location: cursor, length: ns.length - cursor))
+            result.append(linkifyPlainText(tail, linkColor: linkColor))
+        }
+
+        return result
+    }
+
+    private static func linkifyPlainText(_ text: String, linkColor: Color) -> AttributedString {
+        var attr = AttributedString(text)
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else {
+            return attr
+        }
+        let ns = text as NSString
+        let matches = detector.matches(in: text, range: NSRange(location: 0, length: ns.length))
+        for match in matches {
+            guard let url = match.url,
+                  let swiftRange = Range(match.range, in: text),
+                  let attrStart = AttributedString.Index(swiftRange.lowerBound, within: attr),
+                  let attrEnd = AttributedString.Index(swiftRange.upperBound, within: attr) else {
+                continue
+            }
+            attr[attrStart..<attrEnd].link = url
+            attr[attrStart..<attrEnd].foregroundColor = linkColor
+            attr[attrStart..<attrEnd].underlineStyle = .single
+        }
+        return attr
+    }
+
+    /// Extracts all unique links (Markdown + raw URLs) in order of appearance.
+    static func extractLinks(from text: String) -> [OTDetectedLink] {
+        guard !text.isEmpty else { return [] }
+        let ns = text as NSString
+        let fullRange = NSRange(location: 0, length: ns.length)
+
+        var seen = Set<String>()
+        var links: [OTDetectedLink] = []
+        var occupiedRanges: [NSRange] = []
+
+        if let regex = try? NSRegularExpression(pattern: markdownLinkPattern) {
+            for match in regex.matches(in: text, range: fullRange) {
+                let label = ns.substring(with: match.range(at: 1))
+                let urlStr = ns.substring(with: match.range(at: 2))
+                occupiedRanges.append(match.range)
+                if let url = URL(string: urlStr), seen.insert(url.absoluteString).inserted {
+                    links.append(OTDetectedLink(id: url.absoluteString, label: label, url: url))
+                }
+            }
+        }
+
+        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) {
+            for match in detector.matches(in: text, range: fullRange) {
+                let overlapsMarkdown = occupiedRanges.contains { NSIntersectionRange($0, match.range).length > 0 }
+                guard !overlapsMarkdown, let url = match.url else { continue }
+                if seen.insert(url.absoluteString).inserted {
+                    links.append(OTDetectedLink(id: url.absoluteString, label: displayLabel(for: url), url: url))
+                }
+            }
+        }
+
+        return links
+    }
+
+    static func displayLabel(for url: URL) -> String {
+        if url.scheme?.lowercased() == "mailto" {
+            return url.absoluteString.replacingOccurrences(of: "mailto:", with: "")
+        }
+        var host = url.host ?? url.absoluteString
+        if host.hasPrefix("www.") { host.removeFirst(4) }
+        let path = url.path
+        if path.isEmpty || path == "/" {
+            return host
+        }
+        let trimmedPath = path.count > 24 ? String(path.prefix(24)) + "…" : path
+        return host + trimmedPath
+    }
+}
+
+struct TaskLinkPills: View {
+    let links: [OTDetectedLink]
+    let palette: CraftPalette
+    var fontSize: CGFloat = 11.5
+
+    var body: some View {
+        if !links.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(links) { item in
+                        Link(destination: item.url) {
+                            HStack(spacing: 4) {
+                                Image(systemName: "link")
+                                    .font(.system(size: fontSize - 1, weight: .medium))
+                                Text(item.label)
+                                    .font(.system(size: fontSize, weight: .medium))
+                                    .lineLimit(1)
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: fontSize - 2.5, weight: .semibold))
+                                    .opacity(0.75)
+                            }
+                            .foregroundStyle(palette.todayBlue)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4.5)
+                            .background(
+                                Capsule()
+                                    .fill(palette.todayBlue.opacity(palette.isDark ? 0.16 : 0.10))
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+}

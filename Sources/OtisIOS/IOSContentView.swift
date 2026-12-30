@@ -693,9 +693,13 @@ private struct IOSTaskRow: View {
             .padding(.top, 1.5)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(task.title.isEmpty ? "Untitled task" : task.title)
+                Text(OTLinkHelper.attributedText(
+                    task.title.isEmpty ? "Untitled task" : task.title,
+                    linkColor: palette.todayBlue
+                ))
                     .font(.system(size: 15.5, weight: .medium))
                     .foregroundStyle(task.isCompleted ? palette.ink3 : palette.ink)
+                    .tint(palette.todayBlue)
                     .strikethrough(task.isCompleted, color: palette.ink3)
                     .lineLimit(2)
 
@@ -712,6 +716,21 @@ private struct IOSTaskRow: View {
                         Text("\(subtaskCount) subtasks")
                             .font(.system(size: 12.5))
                             .foregroundStyle(palette.ink3)
+                    }
+
+                    let noteLinks = OTLinkHelper.extractLinks(from: task.description)
+                    if let firstLink = noteLinks.first {
+                        Link(destination: firstLink.url) {
+                            HStack(spacing: 3) {
+                                Image(systemName: "link")
+                                    .font(.system(size: 11, weight: .medium))
+                                Text(noteLinks.count > 1 ? "\(firstLink.label) +\(noteLinks.count - 1)" : firstLink.label)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .lineLimit(1)
+                            }
+                            .foregroundStyle(palette.todayBlue)
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     ForEach(task.labels.prefix(2), id: \.self) { label in
